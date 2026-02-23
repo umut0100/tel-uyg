@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- İnternet izni (API çağrıları için) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Titreşim izni -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Tam zamanlı alarm kurma (Android 12+) -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
+    <!-- Bildirim gönderme (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Cihaz yeniden başladığında alarmları kur -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:name=".MyApp"
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApp"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MyApp">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Alarm tetiklendiğinde çalışan receiver -->
+        <receiver
+            android:name=".notification.AlarmReceiver"
+            android:exported="false" />
+
+        <!-- Bildirim üzerindeki "Tamamla" butonunu işleyen receiver -->
+        <receiver
+            android:name=".notification.ActionReceiver"
+            android:exported="false" />
+
+        <!-- Cihaz yeniden başladığında alarmları yeniden kuran receiver -->
+        <receiver
+            android:name=".notification.BootReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
